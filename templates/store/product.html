@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="two"><div>{% if p.image %}<img id="main-photo" src="{{ p.image.url }}" alt="{{ p.name }}">
+<div class="thumbs"><img src="{{ p.image.url }}" alt="Вид 1">{% for g in p.gallery.all %}<img src="{{ g.image.url }}" alt="Другой вид">{% endfor %}</div>{% endif %}</div>
+<div><h1>{{ p.name }}</h1><h2>{{ p.price }} ₽</h2><p>{{ p.description|linebreaksbr }}</p>
+<h3>Характеристики</h3><p>{{ p.specs|linebreaksbr }}</p><p>На складе: {{ p.stock }}</p>
+{% if p.stock %}<form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}<button>Добавить в корзину</button></form>{% endif %}</div></div>
+<h2>Отзывы</h2>{% for r in p.reviews.all %}<p><b>{{ r.user.username }}</b>, {{ r.rating }} из 5<br>{{ r.text }}</p>{% empty %}<p>Отзывов пока нет.</p>{% endfor %}
+{% if user.is_authenticated %}<form class="narrow" method="post">{% csrf_token %}{{ form.as_p }}<button>Оставить отзыв</button></form>{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Панель управления</h1>
+<h2>Товары</h2><a class="btn" href="{% url 'add' 'product' %}">Добавить товар</a>
+<div class="scroll"><table>{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.price }} ₽</td><td>{{ p.stock }} шт.</td><td><a href="{% url 'edit' 'product' p.pk %}">Изменить</a></td><td><form method="post" action="{% url 'delete' 'product' p.pk %}" data-confirm>{% csrf_token %}<button class="link">Удалить</button></form></td></tr>{% endfor %}</table></div>
+<h2>Категории</h2><a class="btn" href="{% url 'add' 'category' %}">Добавить категорию</a>
+<div class="scroll"><table>{% for c in categories %}<tr><td>{{ c.name }}</td><td><a href="{% url 'edit' 'category' c.pk %}">Изменить</a></td><td><form method="post" action="{% url 'delete' 'category' c.pk %}" data-confirm>{% csrf_token %}<button class="link">Удалить</button></form></td></tr>{% endfor %}</table></div>
+<h2>Заказы</h2><div class="scroll"><table>{% for o in orders %}<tr><td>№{{ o.id }}</td><td>{{ o.user.username }}</td><td>{{ o.total }} ₽</td><td><form method="post" action="{% url 'order_status' o.pk %}">{% csrf_token %}<select name="status">{% for key, label in statuses %}<option value="{{ key }}" {% if o.status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select> <button>Сохранить</button></form></td></tr>{% endfor %}</table></div>
+{% endblock %}

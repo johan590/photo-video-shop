@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Корзина</h1>
+{% for i in items %}<form class="row" method="post" action="{% url 'cart_update' i.pk %}" data-price="{{ i.product.price }}">{% csrf_token %}
+<a href="{% url 'product' i.product.pk %}">{{ i.product.name }}</a>
+<span><button type="button" data-step="-1">−</button><input type="number" name="quantity" value="{{ i.quantity }}" min="1" max="{{ i.product.stock }}" readonly><button type="button" data-step="1">+</button></span>
+<b><span class="sum">{{ i.total }}</span> ₽</b><button class="link" name="delete">Удалить</button></form>{% endfor %}
+{% if items %}<h2>Итого: <span id="total">{{ total }}</span> ₽</h2><form class="narrow" method="post">{% csrf_token %}{{ form.as_p }}<button>Оформить заказ</button></form>
+{% else %}<p>Корзина пуста. <a href="{% url 'catalog' %}">Перейти в каталог</a></p>{% endif %}
+{% endblock %}

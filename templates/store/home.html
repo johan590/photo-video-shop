@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>Техника, чтобы снимать своё</h1><p>Камеры, объективы и всё для съёмки фото и видео.</p><a class="btn" href="{% url 'catalog' %}">Открыть каталог</a></section>
+<h2>Категории</h2><div class="chips">{% for c in categories %}<a href="{% url 'catalog' %}?category={{ c.slug }}">{{ c.name }}</a>{% endfor %}</div>
+<h2>Популярные товары</h2><div class="grid">{% for p in products %}{% include "store/card.html" %}{% endfor %}</div>
+<h2>Почему мы</h2><div class="grid"><p><b>Гарантия 1 год</b><br>На всю технику.</p><p><b>Доставка по стране</b><br>От двух дней.</p><p><b>Помощь с выбором</b><br>Подскажем под вашу задачу.</p></div>
+{% endblock %}

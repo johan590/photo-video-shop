@@ -1,0 +1,12 @@
+<header><div class="wrap bar">
+<a class="logo" href="{% url 'home' %}">Диафрагма</a>
+<button class="burger" data-toggle="#menu">Меню</button>
+<nav id="menu">
+<form action="{% url 'catalog' %}"><input type="search" name="q" placeholder="Поиск товаров" value="{{ request.GET.q }}"></form>
+<a href="{% url 'catalog' %}">Каталог</a>
+<a href="{% url 'cart' %}">🛒 Корзина</a>
+{% if user.is_authenticated %}<a href="{% url 'profile' %}">👤 Кабинет</a>
+{% if user.is_staff %}<a href="{% url 'panel' %}">Управление</a>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Выйти</button></form>
+{% else %}<a href="{% url 'login' %}">👤 Войти</a>{% endif %}
+</nav></div></header>

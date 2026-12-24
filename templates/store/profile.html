@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>Личный кабинет</h1><p>Логин: {{ user.username }}</p>
+<form class="narrow" method="post">{% csrf_token %}{{ form.as_p }}<button>Сохранить</button></form>
+<h2>Мои заказы</h2>{% for o in orders %}<article class="order"><b>Заказ №{{ o.id }} от {{ o.created|date:"d.m.Y" }}: {{ o.get_status_display }}</b>
+<ul>{% for i in o.items.all %}<li>{{ i.name }}, {{ i.quantity }} шт. по {{ i.price }} ₽</li>{% endfor %}</ul>Итого {{ o.total }} ₽. Адрес: {{ o.address }}</article>{% empty %}<p>Заказов пока нет.</p>{% endfor %}
+{% endblock %}

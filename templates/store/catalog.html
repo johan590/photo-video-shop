@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h1>Каталог</h1><button class="burger" data-toggle="#filters">Фильтры</button>
+<div class="split"><aside id="filters"><form>
+<label>Название<input name="q" value="{{ request.GET.q }}"></label>
+<label>Категория<select name="category"><option value="">Все</option>{% for c in categories %}<option value="{{ c.slug }}" {% if request.GET.category == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label>Цена от<input type="number" name="min" min="0" value="{{ request.GET.min }}"></label>
+<label>Цена до<input type="number" name="max" min="0" value="{{ request.GET.max }}"></label>
+<label><input type="checkbox" name="stock" {% if request.GET.stock %}checked{% endif %}> Только в наличии</label>
+<label>Сортировка<select name="sort"><option value="">Сначала новые</option><option value="cheap" {% if request.GET.sort == "cheap" %}selected{% endif %}>Дешевле</option><option value="expensive" {% if request.GET.sort == "expensive" %}selected{% endif %}>Дороже</option></select></label>
+<button>Показать</button> <a href="{% url 'catalog' %}">Сбросить</a></form></aside>
+<div class="grid">{% for p in products %}{% include "store/card.html" %}{% empty %}<p>Ничего не найдено. Измените фильтры.</p>{% endfor %}</div></div>
+{% endblock %}
